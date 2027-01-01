@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
 <title>Happy Birthday Bhavyaaaa! 💗</title>
 
 <style>
@@ -114,8 +115,14 @@ button:hover {
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* PHOTO GALLERY */
@@ -155,11 +162,11 @@ button:hover {
   color: #bd8096;
 }
 
-/* FALLING PHOTOS */
+/* FALLING PHOTOGRAPHS */
 
 .falling-photo {
   position: fixed;
-  top: -180px;
+  top: -150px;
   width: 75px;
   height: 90px;
   object-fit: cover;
@@ -231,6 +238,14 @@ button:hover {
     height: 70px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 
@@ -292,18 +307,16 @@ button:hover {
 
   <div class="gallery">
 
-    <!-- Replace these image paths with your own photos -->
-
     <div class="photo">
-      <img src="images/photo1.jpg" alt="Birthday memory 1">
+      <img src="photo1.jpg" alt="Birthday memory 1">
     </div>
 
     <div class="photo">
-      <img src="images/photo2.jpg" alt="Birthday memory 2">
+      <img src="photo2.jpg" alt="Birthday memory 2">
     </div>
 
     <div class="photo">
-      <img src="images/photo3.jpg" alt="Birthday memory 3">
+      <img src="photo3.jpg" alt="Birthday memory 3">
     </div>
 
   </div>
@@ -320,7 +333,7 @@ button:hover {
 
 <script>
 
-// Open birthday letter
+// OPEN BIRTHDAY LETTER
 
 function openLetter() {
   document.getElementById("letter").style.display = "block";
@@ -330,9 +343,11 @@ function openLetter() {
     behavior: "smooth",
     block: "center"
   });
+
+  startFallingPhotos();
 }
 
-// Floating hearts and stars
+// FLOATING HEARTS AND STARS
 
 const symbols = ["♡", "✨", "💕", "✿"];
 
@@ -350,12 +365,12 @@ for (let i = 0; i < 18; i++) {
   document.body.appendChild(heart);
 }
 
-// Falling photographs
+// FALLING PHOTOGRAPHS
 
 const photos = [
-  "images/photo1.jpg",
-  "images/photo2.jpg",
-  "images/photo3.jpg"
+  "photo1.jpg",
+  "photo2.jpg",
+  "photo3.jpg"
 ];
 
 let photoInterval = null;
@@ -366,7 +381,8 @@ function createFallingPhoto() {
   img.className = "falling-photo";
   img.src = photos[Math.floor(Math.random() * photos.length)];
   img.alt = "";
-  img.style.left = Math.random() * 90 + "vw";
+
+  img.style.left = Math.random() * 85 + "vw";
   img.style.animationDuration = (7 + Math.random() * 5) + "s";
 
   document.body.appendChild(img);
@@ -376,14 +392,13 @@ function createFallingPhoto() {
   img.onerror = () => img.remove();
 }
 
-// Start falling photos after opening the surprise
+function startFallingPhotos() {
+  if (photoInterval) return;
 
-document.getElementById("openButton").addEventListener("click", () => {
-  if (!photoInterval) {
-    createFallingPhoto();
-    photoInterval = setInterval(createFallingPhoto, 1100);
-  }
-});
+  createFallingPhoto();
+
+  photoInterval = setInterval(createFallingPhoto, 1100);
+}
 
 </script>
 
