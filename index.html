@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bhavyaaaa! 💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg, #fff0f5, #ffe0eb, #fff4ee);
+  color: #a34e70;
+  padding: 30px 16px 50px;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  margin: 25px auto;
+  text-align: center;
+  padding: 38px 25px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 30px;
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 50px rgba(180,100,130,.13);
+  position: relative;
+  z-index: 2;
+}
+
+.small {
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+  color: #c17a94;
+}
+
+h1 {
+  font-size: clamp(34px, 8vw, 53px);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: #b77b91;
+}
+
+.cake {
+  font-size: 95px;
+  margin: 15px 0 25px;
+  animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-12px); }
+}
+
+button {
+  border: none;
+  background: #e88eae;
+  color: white;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 7px 20px rgba(200,100,140,.2);
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: #d9799c;
+}
+
+.letter {
+  display: none;
+  margin-top: 30px;
+  padding: 25px 22px;
+  border-radius: 22px;
+  background: #fff8fa;
+  text-align: left;
+  line-height: 1.9;
+  font-size: 15px;
+  animation: appear .7s ease;
+  box-shadow: 0 5px 20px rgba(180,100,130,.06);
+}
+
+.letter h2 {
+  text-align: center;
+  margin-bottom: 22px;
+  font-size: 25px;
+}
+
+.letter p {
+  margin-bottom: 20px;
+}
+
+.signature {
+  text-align: right;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PHOTO GALLERY */
+
+.gallery-title {
+  margin-top: 40px;
+  margin-bottom: 20px;
+  font-size: 23px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.photo {
+  height: 155px;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #ffe5ed;
+  border: 3px solid white;
+  box-shadow: 0 5px 15px rgba(180,100,130,.12);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-caption {
+  font-size: 13px;
+  margin-top: 14px;
+  color: #bd8096;
+}
+
+/* FALLING PHOTOS */
+
+.falling-photo {
+  position: fixed;
+  top: -180px;
+  width: 75px;
+  height: 90px;
+  object-fit: cover;
+  border: 4px solid white;
+  border-radius: 10px;
+  box-shadow: 0 5px 18px rgba(150,80,110,.2);
+  pointer-events: none;
+  z-index: 1;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-150px) rotate(-12deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    transform: translateY(115vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp linear infinite;
+  opacity: .6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 35px;
+  font-size: 13px;
+  color: #c18a9f;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 30px 17px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .photo {
+    height: 145px;
+  }
+
+  .letter {
+    padding: 21px 16px;
+    font-size: 14px;
+  }
+
+  .falling-photo {
+    width: 55px;
+    height: 70px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="small">A LITTLE SOMETHING FOR YOU 💗</div>
+
+  <h1>Happy Birthday<br>Bhavyaaaa!</h1>
+
+  <div class="subtitle">
+    Your special day is finally hereee ✨
+  </div>
+
+  <div class="cake">🎂</div>
+
+  <button id="openButton" onclick="openLetter()">
+    Open your surprise 💌
+  </button>
+
+  <div class="letter" id="letter">
+
+    <h2>Heyyy Bhavyaaaa! 💗</h2>
+
+    <p>
+      Happyyyy Birthdayyyyy Bhavyaaaa!! 🥳❤️
+      I hope you have the bestest dayyy and the most
+      amazing year ahead. May you get everything you
+      wish for, achieve all the things you've been
+      working towards and have countless reasons to
+      smileee. Keep shininggg, keep smilinggg and
+      stay happYYYY!! ✨
+    </p>
+
+    <p>
+      Dekho madam jiiii, I'm really sryyy 4 all that
+      I had done....... sryyy 4 being too much involved
+      and over possessive...... I know I could've
+      handled certain things much better, and I
+      genuinely apologise for thattt. I never wanted
+      to make things uncomfortable for you. I just
+      wanted to let you know that I do realise my
+      mistakes and I'm genuinely sorryyy. I still
+      remember all the good times and the kindness
+      you showed me, and I really appreciate thattt.
+      Anywaysss, no more serious talks todayyy,
+      it's your birthdayyyyy!! Have the bestest
+      day everrr!! ❤️
+    </p>
+
+    <div class="signature">
+      - Parikshit :)
+    </div>
+
+  </div>
+
+  <h2 class="gallery-title">A little photo corner 📸</h2>
+
+  <div class="gallery">
+
+    <!-- Replace these image paths with your own photos -->
+
+    <div class="photo">
+      <img src="images/photo1.jpg" alt="Birthday memory 1">
+    </div>
+
+    <div class="photo">
+      <img src="images/photo2.jpg" alt="Birthday memory 2">
+    </div>
+
+    <div class="photo">
+      <img src="images/photo3.jpg" alt="Birthday memory 3">
+    </div>
+
+  </div>
+
+  <div class="gallery-caption">
+    Just a little space for some pictures ♡
+  </div>
+
+  <div class="footer">
+    Made with code, wishes and a little bit of love ♡
+  </div>
+
+</div>
+
+<script>
+
+// Open birthday letter
+
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+  document.getElementById("openButton").style.display = "none";
+
+  document.getElementById("letter").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+// Floating hearts and stars
+
+const symbols = ["♡", "✨", "💕", "✿"];
+
+for (let i = 0; i < 18; i++) {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerText = symbols[i % symbols.length];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (7 + Math.random() * 8) + "s";
+  heart.style.animationDelay = Math.random() * 8 + "s";
+  heart.style.fontSize = (15 + Math.random() * 15) + "px";
+
+  document.body.appendChild(heart);
+}
+
+// Falling photographs
+
+const photos = [
+  "images/photo1.jpg",
+  "images/photo2.jpg",
+  "images/photo3.jpg"
+];
+
+let photoInterval = null;
+
+function createFallingPhoto() {
+  const img = document.createElement("img");
+
+  img.className = "falling-photo";
+  img.src = photos[Math.floor(Math.random() * photos.length)];
+  img.alt = "";
+  img.style.left = Math.random() * 90 + "vw";
+  img.style.animationDuration = (7 + Math.random() * 5) + "s";
+
+  document.body.appendChild(img);
+
+  img.addEventListener("animationend", () => img.remove());
+
+  img.onerror = () => img.remove();
+}
+
+// Start falling photos after opening the surprise
+
+document.getElementById("openButton").addEventListener("click", () => {
+  if (!photoInterval) {
+    createFallingPhoto();
+    photoInterval = setInterval(createFallingPhoto, 1100);
+  }
+});
+
+</script>
+
+</body>
+</html>
