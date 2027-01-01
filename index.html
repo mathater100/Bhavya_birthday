@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fff0f5">
+
 <title>Happy Birthday Bhavyaaaa! 💗</title>
 
 <style>
@@ -64,7 +65,9 @@ h1 {
 }
 
 @keyframes bounce {
-  50% { transform: translateY(-12px); }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 button {
@@ -84,6 +87,8 @@ button:hover {
   transform: translateY(-3px);
   background: #d9799c;
 }
+
+/* BIRTHDAY LETTER */
 
 .letter {
   display: none;
@@ -141,12 +146,27 @@ button:hover {
 }
 
 .photo {
-  height: 155px;
-  border-radius: 17px;
+  height: 175px;
+  padding: 5px 5px 17px;
+  border-radius: 7px;
   overflow: hidden;
-  background: #ffe5ed;
-  border: 3px solid white;
+  background: white;
   box-shadow: 0 5px 15px rgba(180,100,130,.12);
+  transform: rotate(-2deg);
+  transition: transform .3s ease;
+}
+
+.photo:nth-child(2) {
+  transform: rotate(3deg);
+}
+
+.photo:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+.photo:hover {
+  transform: rotate(0deg) scale(1.05);
+  z-index: 3;
 }
 
 .photo img {
@@ -154,24 +174,26 @@ button:hover {
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 3px;
 }
 
 .gallery-caption {
   font-size: 13px;
-  margin-top: 14px;
+  margin-top: 18px;
   color: #bd8096;
 }
 
-/* FALLING PHOTOGRAPHS */
+/* FALLING POLAROIDS */
 
 .falling-photo {
   position: fixed;
   top: -150px;
-  width: 75px;
-  height: 90px;
+  width: 85px;
+  height: 105px;
+  padding: 5px 5px 17px;
   object-fit: cover;
-  border: 4px solid white;
-  border-radius: 10px;
+  background: white;
+  border-radius: 5px;
   box-shadow: 0 5px 18px rgba(150,80,110,.2);
   pointer-events: none;
   z-index: 1;
@@ -180,13 +202,14 @@ button:hover {
 
 @keyframes fall {
   0% {
-    transform: translateY(-150px) rotate(-12deg);
+    transform: translateY(-150px) rotate(-15deg);
     opacity: 0;
   }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
+  10% {
+    opacity: 1;
+  }
   100% {
-    transform: translateY(115vh) rotate(25deg);
+    transform: translateY(115vh) rotate(20deg);
     opacity: 0;
   }
 }
@@ -209,11 +232,15 @@ button:hover {
   }
 }
 
+/* FOOTER */
+
 .footer {
   margin-top: 35px;
   font-size: 13px;
   color: #c18a9f;
 }
+
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 480px) {
   .container {
@@ -225,7 +252,7 @@ button:hover {
   }
 
   .photo {
-    height: 145px;
+    height: 155px;
   }
 
   .letter {
@@ -234,8 +261,9 @@ button:hover {
   }
 
   .falling-photo {
-    width: 55px;
-    height: 70px;
+    width: 60px;
+    height: 78px;
+    padding-bottom: 13px;
   }
 }
 
@@ -253,9 +281,14 @@ button:hover {
 
 <div class="container">
 
-  <div class="small">A LITTLE SOMETHING FOR YOU 💗</div>
+  <div class="small">
+    A LITTLE SOMETHING FOR YOU 💗
+  </div>
 
-  <h1>Happy Birthday<br>Bhavyaaaa!</h1>
+  <h1>
+    Happy Birthday<br>
+    Bhavyaaaa!
+  </h1>
 
   <div class="subtitle">
     Your special day is finally hereee ✨
@@ -266,6 +299,8 @@ button:hover {
   <button id="openButton" onclick="openLetter()">
     Open your surprise 💌
   </button>
+
+  <!-- BIRTHDAY LETTER -->
 
   <div class="letter" id="letter">
 
@@ -303,26 +338,30 @@ button:hover {
 
   </div>
 
-  <h2 class="gallery-title">A little photo corner 📸</h2>
+  <!-- PHOTO GALLERY -->
+
+  <h2 class="gallery-title">
+    A little corner dedicated to youuu 💗
+  </h2>
 
   <div class="gallery">
 
     <div class="photo">
-      <img src="photo1.jpg" alt="Birthday memory 1">
+      <img src="photo1.jpg" alt="Bhavya">
     </div>
 
     <div class="photo">
-      <img src="photo2.jpg" alt="Birthday memory 2">
+      <img src="photo2.jpg" alt="Bhavya">
     </div>
 
     <div class="photo">
-      <img src="photo3.jpg" alt="Birthday memory 3">
+      <img src="photo3.jpg" alt="Bhavya">
     </div>
 
   </div>
 
   <div class="gallery-caption">
-    Just a little space for some pictures ♡
+    Some pictures, just becauseee ✨
   </div>
 
   <div class="footer">
@@ -336,7 +375,9 @@ button:hover {
 // OPEN BIRTHDAY LETTER
 
 function openLetter() {
+
   document.getElementById("letter").style.display = "block";
+
   document.getElementById("openButton").style.display = "none";
 
   document.getElementById("letter").scrollIntoView({
@@ -345,6 +386,7 @@ function openLetter() {
   });
 
   startFallingPhotos();
+
 }
 
 // FLOATING HEARTS AND STARS
@@ -352,17 +394,25 @@ function openLetter() {
 const symbols = ["♡", "✨", "💕", "✿"];
 
 for (let i = 0; i < 18; i++) {
+
   const heart = document.createElement("div");
 
   heart.className = "heart";
   heart.innerText = symbols[i % symbols.length];
 
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (7 + Math.random() * 8) + "s";
-  heart.style.animationDelay = Math.random() * 8 + "s";
-  heart.style.fontSize = (15 + Math.random() * 15) + "px";
+
+  heart.style.animationDuration =
+    (7 + Math.random() * 8) + "s";
+
+  heart.style.animationDelay =
+    Math.random() * 8 + "s";
+
+  heart.style.fontSize =
+    (15 + Math.random() * 15) + "px";
 
   document.body.appendChild(heart);
+
 }
 
 // FALLING PHOTOGRAPHS
@@ -376,28 +426,47 @@ const photos = [
 let photoInterval = null;
 
 function createFallingPhoto() {
+
   const img = document.createElement("img");
 
   img.className = "falling-photo";
-  img.src = photos[Math.floor(Math.random() * photos.length)];
+
+  img.src = photos[
+    Math.floor(Math.random() * photos.length)
+  ];
+
   img.alt = "";
 
   img.style.left = Math.random() * 85 + "vw";
-  img.style.animationDuration = (7 + Math.random() * 5) + "s";
+
+  img.style.animationDuration =
+    (7 + Math.random() * 5) + "s";
 
   document.body.appendChild(img);
 
-  img.addEventListener("animationend", () => img.remove());
+  img.addEventListener("animationend", () => {
+    img.remove();
+  });
 
-  img.onerror = () => img.remove();
+  img.onerror = () => {
+    img.remove();
+  };
+
 }
 
+// START FALLING PHOTOGRAPHS AFTER CLICK
+
 function startFallingPhotos() {
+
   if (photoInterval) return;
 
   createFallingPhoto();
 
-  photoInterval = setInterval(createFallingPhoto, 1100);
+  photoInterval = setInterval(
+    createFallingPhoto,
+    1100
+  );
+
 }
 
 </script>
